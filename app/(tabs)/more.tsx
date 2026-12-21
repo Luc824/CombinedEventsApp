@@ -266,7 +266,7 @@ export default function MoreScreen() {
           >
             <Ionicons
               name={isDark ? "sunny" : "moon"}
-              size={18}
+              size={Platform.OS === "web" ? 16 : 18}
               color={colors.text}
             />
           </PressableFeedback>
@@ -420,6 +420,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     alignItems: "center",
     justifyContent: "center",
+    overflow: "hidden",
+    flexShrink: 0,
   },
   button: {
     marginBottom: ScreenLayout.buttonGap,

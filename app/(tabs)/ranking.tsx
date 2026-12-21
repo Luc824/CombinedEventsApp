@@ -28,8 +28,8 @@ import { scaleFont, scaleSpacing } from "../../utils/uiScale";
 import { useSafePush } from "../../utils/useSafePush";
 
 const WORLD_RANKINGS_URLS = {
-  men: "https://worldathletics.org/world-rankings/decathlon/men",
-  women: "https://worldathletics.org/world-rankings/heptathlon/women",
+  men: "https://www.worldathletics.org/en/stats/world-rankings?eventGroup=decathlon&gender=men",
+  women: "https://www.worldathletics.org/en/stats/world-rankings?eventGroup=heptathlon&gender=women",
 } as const;
 
 const EVENTS = [
@@ -130,7 +130,13 @@ function Dropdown({ label, value, options, onSelect }: DropdownProps) {
         style={[styles.dropdown, formDropdownStyle, { backgroundColor: colors.inputBackground, borderColor: colors.inputBorder || colors.border }]}
         onPress={() => setModalVisible(true)}
       >
-        <Text style={[value ? styles.dropdownText : styles.dropdownPlaceholder, { color: value ? colors.text : colors.textMuted }]}>
+        <Text
+          style={[
+            value ? styles.dropdownText : styles.dropdownPlaceholder,
+            styles.dropdownLabel,
+            { color: value ? colors.text : colors.textMuted },
+          ]}
+        >
           {selectedLabel}
         </Text>
       </PressableFeedback>
@@ -685,6 +691,10 @@ const styles = StyleSheet.create({
   },
   dropdownPlaceholder: {
     fontSize: scaleFont(13),
+  },
+  dropdownLabel: {
+    width: "100%",
+    textAlign: "left",
   },
   modalOverlay: {
     flex: 1,
