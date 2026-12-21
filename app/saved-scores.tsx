@@ -58,6 +58,7 @@ type ScoreCardProps = {
   item: SavedScore;
   index: number;
   colors: (typeof ThemeColors)["dark"];
+  isDark: boolean;
   dragging: boolean;
   shiftY: number;
   getStride: () => number;
@@ -79,6 +80,7 @@ function ScoreCard({
   item,
   index,
   colors,
+  isDark,
   dragging,
   shiftY,
   getStride,
@@ -306,7 +308,7 @@ function ScoreCard({
         {
           transform: [{ translateY }, { scale }],
           zIndex: dragging || elevated ? 20 : 1,
-          elevation: dragging || elevated ? 8 : 0,
+          elevation: dragging || elevated ? 8 : 2,
         },
       ]}
       onLayout={handleLayout}
@@ -319,6 +321,11 @@ function ScoreCard({
             borderWidth: 1,
             borderColor: colors.border,
             opacity: dragging || elevated ? 0.98 : 1,
+            shadowColor: "#000",
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: isDark ? 0.4 : 0.1,
+            shadowRadius: 8,
+            elevation: dragging || elevated ? 8 : 2,
           },
         ]}
       >
@@ -677,6 +684,7 @@ export default function SavedScoresScreen() {
           item={item}
           index={index}
           colors={colors}
+          isDark={theme === "dark"}
           dragging={draggingId === item.id}
           shiftY={draggingId === item.id ? 0 : shiftForIndex(index)}
           getStride={getStride}
