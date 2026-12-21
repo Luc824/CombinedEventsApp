@@ -127,18 +127,21 @@ function Dropdown({ label, value, options, onSelect }: DropdownProps) {
   return (
     <>
       <PressableFeedback
+        contentAlign="stretch"
         style={[styles.dropdown, formDropdownStyle, { backgroundColor: colors.inputBackground, borderColor: colors.inputBorder || colors.border }]}
         onPress={() => setModalVisible(true)}
       >
-        <Text
-          style={[
-            value ? styles.dropdownText : styles.dropdownPlaceholder,
-            styles.dropdownLabel,
-            { color: value ? colors.text : colors.textMuted },
-          ]}
-        >
-          {selectedLabel}
-        </Text>
+        <View style={styles.dropdownLabelWrap}>
+          <Text
+            style={[
+              value ? styles.dropdownText : styles.dropdownPlaceholder,
+              styles.dropdownLabel,
+              { color: value ? colors.text : colors.textMuted },
+            ]}
+          >
+            {selectedLabel}
+          </Text>
+        </View>
       </PressableFeedback>
       <Modal
         visible={modalVisible}
@@ -685,12 +688,18 @@ const styles = StyleSheet.create({
   },
   dropdown: {
     marginBottom: scaleSpacing(5),
+    width: "100%",
   },
   dropdownText: {
     fontSize: scaleFont(13),
   },
   dropdownPlaceholder: {
     fontSize: scaleFont(13),
+  },
+  dropdownLabelWrap: {
+    width: "100%",
+    alignSelf: "stretch",
+    justifyContent: "center",
   },
   dropdownLabel: {
     width: "100%",
