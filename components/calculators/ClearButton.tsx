@@ -16,7 +16,7 @@ export default function ClearButton({
   textColor,
 }: ClearButtonProps) {
   const handlePress = () => {
-    Alert.alert("Clear all?", "This will clear all results and points.", [
+    Alert.alert("Clear all ?", "This will clear all results and points.", [
       { text: "Cancel", style: "cancel" },
       { text: "Clear", style: "destructive", onPress },
     ]);
