@@ -493,7 +493,7 @@ export default function RankingsScreen() {
   };
 
   const confirmClearAll = () => {
-    Alert.alert("Clear all?", "This will clear both performances.", [
+    Alert.alert("Clear all ?", "This will clear both performances.", [
       { text: "Cancel", style: "cancel" },
       { text: "Clear", style: "destructive", onPress: clearAll },
     ]);
