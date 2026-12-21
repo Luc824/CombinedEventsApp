@@ -34,8 +34,8 @@ function MenuIcon({ open, color }: { open: boolean; color: string }) {
   useEffect(() => {
     Animated.timing(progress, {
       toValue: open ? 1 : 0,
-      duration: 320,
-      easing: Easing.bezier(0.22, 1, 0.36, 1),
+      duration: 180,
+      easing: Easing.bezier(0.23, 1, 0.32, 1),
       useNativeDriver: true,
     }).start();
   }, [open, progress]);
@@ -118,8 +118,8 @@ export default function WebNavBar() {
   useEffect(() => {
     Animated.timing(menuProgress, {
       toValue: menuOpen ? 1 : 0,
-      duration: 380,
-      easing: Easing.bezier(0.22, 1, 0.36, 1),
+      duration: 220,
+      easing: Easing.bezier(0.23, 1, 0.32, 1),
       useNativeDriver: true,
     }).start();
   }, [menuOpen, menuProgress]);
@@ -238,9 +238,9 @@ export default function WebNavBar() {
               accessibilityRole="button"
               accessibilityLabel={menuOpen ? "Close menu" : "Open menu"}
               hitSlop={8}
-              style={({ hovered, pressed }: any) => [
+              style={({ pressed }: any) => [
                 styles.menuButton,
-                (hovered || pressed) && { opacity: 0.75 },
+                pressed && { opacity: 0.75 },
               ]}
             >
               <MenuIcon open={menuOpen} color={TRACK_COLOR} />

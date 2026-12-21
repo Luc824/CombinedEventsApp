@@ -128,6 +128,7 @@ function Dropdown({ label, value, options, onSelect }: DropdownProps) {
     <>
       <PressableFeedback
         contentAlign="stretch"
+        hitSlop={{ top: 6, bottom: 6, left: 4, right: 4 }}
         style={[styles.dropdown, formDropdownStyle, { backgroundColor: colors.inputBackground, borderColor: colors.inputBorder || colors.border }]}
         onPress={() => setModalVisible(true)}
       >

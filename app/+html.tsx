@@ -30,6 +30,7 @@ export default function Root({ children }: PropsWithChildren) {
             body {
               touch-action: manipulation;
               -webkit-text-size-adjust: 100%;
+              -webkit-tap-highlight-color: transparent;
             }
             input,
             textarea {

@@ -1,6 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
-import { Platform, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Platform, StyleSheet, Text, View } from "react-native";
+import PressableFeedback from "../PressableFeedback";
 import { scaleFont, scaleSpacing } from "../../utils/uiScale";
 
 type CalculatorTitleRowProps = {
@@ -23,16 +24,18 @@ export default function CalculatorTitleRow({
   return (
     <View style={styles.titleRow}>
       {showBack && (
-        <TouchableOpacity
+        <PressableFeedback
           style={[
             styles.backButton,
             { backgroundColor: buttonBackground, borderColor: buttonBorder },
           ]}
           onPress={onBack}
           hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          accessibilityRole="button"
+          accessibilityLabel="Back"
         >
           <Ionicons name="chevron-back" size={22} color={textColor} />
-        </TouchableOpacity>
+        </PressableFeedback>
       )}
       <Text style={[styles.title, { color: textColor }]}>{title}</Text>
     </View>
